@@ -1,0 +1,61 @@
+package com.example;
+
+import org.junit.jupiter.api.Test;
+
+import java.util.*;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class GroupAnagramsTest {
+
+    private final GroupAnagrams solution = new GroupAnagrams();
+
+    @Test
+    void testNormalCase() {
+        String[] input = {"eat", "tea", "tan", "ate", "nat", "bat"};
+
+        List<List<String>> result = solution.groupAnagrams(input);
+
+        assertEquals(3, result.size());
+    }
+
+    @Test
+    void testSingleWord() {
+        List<List<String>> result = solution.groupAnagrams(new String[]{"hello"});
+
+        assertEquals(1, result.size());
+        assertEquals("hello", result.get(0).get(0));
+    }
+
+    @Test
+    void testEmptyString() {
+        List<List<String>> result = solution.groupAnagrams(new String[]{""});
+
+        assertEquals(1, result.size());
+        assertEquals("", result.get(0).get(0));
+    }
+
+    @Test
+    void testDuplicateWords() {
+        List<List<String>> result = solution.groupAnagrams(new String[]{"abc", "abc"});
+
+        assertEquals(1, result.size());
+        assertEquals(2, result.get(0).size());
+    }
+
+    @Test
+    void testNullInput() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> solution.groupAnagrams(null)
+        );
+    }
+
+    @Test
+    void testNullElement() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> solution.groupAnagrams(new String[]{"abc", null})
+        );
+    }
+}
