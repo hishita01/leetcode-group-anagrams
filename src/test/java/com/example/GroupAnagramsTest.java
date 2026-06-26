@@ -12,11 +12,28 @@ class GroupAnagramsTest {
 
     @Test
     void testNormalCase() {
+
         String[] input = {"eat", "tea", "tan", "ate", "nat", "bat"};
 
         List<List<String>> result = solution.groupAnagrams(input);
 
-        assertEquals(3, result.size());
+        // Sort each group alphabetically
+        for (List<String> group : result) {
+        Collections.sort(group);
+        }
+
+        // Sort the groups based on their first element
+        result.sort(Comparator.comparing(group -> group.get(0)));
+
+        List<List<String>> expected = new ArrayList<>();
+
+        expected.add(Arrays.asList("ate", "eat", "tea"));
+        expected.add(Arrays.asList("bat"));
+        expected.add(Arrays.asList("nat", "tan"));
+
+        expected.sort(Comparator.comparing(group -> group.get(0)));
+
+        assertEquals(expected, result);
     }
 
     @Test
